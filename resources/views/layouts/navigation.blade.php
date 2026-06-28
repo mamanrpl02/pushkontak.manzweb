@@ -77,6 +77,19 @@
         : 'text-slate-400 hover:text-white hover:bg-slate-800/50' }}"><span>💳</span>
              Paket & Langganan
          </a>
+
+         @auth
+             @if (auth()->user()->isSuperAdmin())
+                 <a href="{{ route('users.index') }}"
+                     class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all group
+           {{ request()->routeIs('users.index')
+               ? 'bg-gradient-to-r from-emerald-500/10 to-teal-500/5 text-emerald-400 border border-emerald-500/10'
+               : 'text-slate-400 hover:text-white hover:bg-slate-800/50' }}">
+                     <span>💳</span>
+                     User
+                 </a>
+             @endif
+         @endauth
      </nav>
 
      <!-- User Info & Logout Button -->

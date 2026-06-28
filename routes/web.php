@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UsersController;
 
 Route::get('/', function () {
     return view('landingpage');
@@ -33,6 +34,19 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+// ROUTE KHUSUS SUPER ADMIN
+// Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
+//     Route::get('/users', [UsersController::class, 'user'])->name('admin.users');
+//     // Route::get('/users/create', [UserController::class, 'create'])->name('admin.users.create');
+//     // Route::post('/users', [UserController::class, 'store'])->name('admin.users.store');
+//     // Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('admin.users.edit');
+//     // Route::put('/users/{user}', [UserController::class, 'update'])->name('admin.users.update');
+// });
+
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::resource('users', UsersController::class);
 });
 
 require __DIR__ . '/auth.php';
